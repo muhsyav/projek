@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ESEIC Project </title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <style>
+        /* --- VARIABEL WARNA & DASAR --- */
+        :root {
+            --primary-blue: #1d4ed8;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --teal: #14b8a6;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGASI (HEADER) --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-right: 12px;
+        }
+
+        .logo span { color: var(--primary-blue); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-btn.active {
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 4px;
+        }
+
+        .btn-login {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-login:hover { background-color: var(--dark-blue); }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- MANAJEMEN HALAMAN --- */
+        .page-section {
+            display: none; /* Sembunyikan semua halaman secara default */
+            animation: fadeIn 0.5s ease-in-out;
+            min-height: 80vh;
+        }
+
+        .page-section.active {
+            display: block; /* Hanya tampilkan yang aktif */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HALAMAN BERANDA (HOME) --- */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue), #0f766e);
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: var(--light-blue);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--dark-blue);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 2px solid var(--light-blue);
+            cursor: pointer;
+        }
+
+        .btn-outline:hover { background-color: rgba(255,255,255,0.1); }
+
+        /* --- LOGO MITRA (PARTNERS) --- */
+        .partners-section {
+            padding: 3rem 5%;
+            background-color: var(--white);
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .partners-title {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            height: 90px;
+            max-width: 220px;
+            object-fit: contain;
+            background-color: #f1f5f9; /* Sebagai placeholder sementara agar bentuk kotak terlihat */
+            border-radius: 8px;
+            padding: 10px;
+            filter: grayscale(10%) opacity(90%);
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%) opacity(100%);
+        }
+
+        /* --- HALAMAN PROYEK (PROJECTS) --- */
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .section-header p { color: var(--text-gray); }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .project-img {
+            background-color: var(--border-color);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 3rem;
+        }
+
+        .project-content { padding: 1.5rem; }
+        .project-content h3 { margin-bottom: 0.5rem; }
+        .project-content p { color: var(--text-gray); margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+        .tag {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: auto;
+               @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Sembunyikan menu desktop di HP */
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.show-mobile { display: flex; } /* Tampilkan jika tombol ditekan */
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo" onclick="pindahHalaman('home')">
+                <div class="logo-icon"><i class="fa-solid fa-globe"></i></div>
+                ESEIC<span>Project</span>
+            </a>
+            
+            <nav class="nav-links" id="navMenu">
+                <button class="nav-btn active" onclick="pindahHalaman('home')">Beranda</button>
+                <button class="nav-btn" onclick="pindahHalaman('projects')">Proyek Mitra</button>
+                <button class="nav-btn" onclick="pindahHalaman('data')">Data & Info</button>
+                <button class="btn-login">Login Mitra</button>
+            </nav>
+
+            <button class="menu-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+     <main>
+
+        <!-- HALAMAN 1: BERANDA (HOME) -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-badge">INISIATIF AKADEMIK GLOBAL</div>
+                <h1>Mendorong Inovasi Melalui Hub Kolaboratif</h1>
+                <p>Proyek ESEIC menghubungkan komunitas riset, memfasilitasi pertukaran data, dan mempercepat terobosan ilmiah melintasi batas internasional.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="pindahHalaman('projects')">Jelajahi Proyek <i class="fa-solid fa-chevron-right"></i></button>
+                    <button class="btn-outline">Lihat Data Terbuka</button>
+                </div>
+            </div>
+            
+            <!-- BAGIAN LOGO MITRA -->
+            <div class="partners-section">
+                <p class="partners-title">DIDUKUNG OLEH 4 MITRA GLOBAL UTAMA</p>
+                <div class="partners-grid">
+                    <!-- Ganti 'src' di bawah ini dengan link/lokasi folder logo Anda -->
+                    <img src="c5604165278caadbd5174b6ce9385965-removebg-preview.png" alt="Logo Mitra 1" class="partner-logo">
+                    <img src="university-of-surrey-logo-in-circle.png" alt="Logo Mitra 2" class="partner-logo">
+                    <img src="britis.png" alt="Logo Mitra 3" class="partner-logo">
+                    <img src="Logo_resmi_LPDP.png" alt="Logo Mitra 4" class="partner-logo">
+                </div>
+            </div>
+
+            <div style="text-align: center; padding: 4rem 90px;">
+                <h2>Menghubungkan titik-titik dalam riset modern.</h2>
+                <p style="color: #64748b; margin-top: 10px;">Misi kami adalah mendemokratisasi akses ke sumber daya akademik secara global.</p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: PROYEK (PROJECTS) -->
+        <section id="projects" class="page-section">
+            <div class="projects-container">
+                <div class="section-header">
+                    <h2>Pameran Proyek Mitra</h2>
+                    <p>Temukan penelitian inovatif dan inisiatif kolaboratif yang didorong oleh hub global kami.</p>
+                </div>
+
+                <div class="project-grid">
+                    <!-- Kartu Proyek 1 -->
+                    <div class="project-card">
+                        <div class="project-img"><i class="fa-solid fa-microscope"></i></div>
+                        <div class="project-content">
+                            <span class="tag">Hub Eropa</span>
+                            <h3>Inisiatif Data Terbuka BioMetrics</h3>
+                            <p>Menstandardisasi metodologi pengumpulan biometrik di 14 universitas mitra untuk menciptakan kumpulan data terpadu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Proyek 2 -->
+                    <div class="project-card">
+                        <div class="project-img"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="project-content">
+                            <span class="tag">Hub APAC</span>
+                            <h3>Pemetaan Energi Terbarukan</h3>
+                            <p>Proyek sistem informasi geografis yang melacak efisiensi mikro-grid di komunitas pedesaan Asia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: DATA (Hanya Contoh) -->
+        <section id="data" class="page-section">
+            <div class="projects-container" style="text-align: center;">
+                <h2>Halaman Data & Info</h2>
+                <p style="margin-top: 1rem; color: #64748b;">Halaman ini sedang dalam tahap pengembangan menggunakan HTML dasar.</p>
+                <i class="fa-solid fa-chart-line" style="font-size: 5rem; color: #1e3a8a; margin-top: 2rem;"></i>
+            </div>
+        </section>
+
+    </main>
+     <footer>
+        <p>&copy; 2026 ESEIC Project. Hak cipta dilindungi undang-undang.</p>
+    </footer>
+
+      <script>
+        // Fungsi untuk mengganti halaman (Home -> Projects -> Data)
+        function pindahHalaman(idHalamanTujuan) {
+            // 1. Sembunyikan semua halaman (hapus class 'active')
+            const semuaHalaman = document.querySelectorAll('.page-section');
+            semuaHalaman.forEach(halaman => {
+                halaman.classList.remove('active');
+            });
+
+            // 2. Tampilkan halaman yang diklik (tambah class 'active')
+            const halamanTujuan = document.getElementById(idHalamanTujuan);
+            halamanTujuan.classList.add('active');
+
+            // 3. Ubah warna tombol navigasi yang sedang aktif
+            const semuaTombolNav = document.querySelectorAll('.nav-btn');
+            semuaTombolNav.forEach(tombol => {
+                tombol.classList.remove('active');
+            });
+
+            // Cari tombol yang teks-nya atau aksi-nya sesuai (pendekatan sederhana)
+            // Menggunakan event.currentTarget untuk mendapatkan tombol yang diklik
+            if (event && event.currentTarget && event.currentTarget.classList.contains('nav-btn')) {
+                event.currentTarget.classList.add('active');
+            }
+
+            // 4. Tutup menu HP otomatis setelah klik
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('show-mobile');
+            
+            // 5. Scroll otomatis ke paling atas halaman
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi untuk membuka/menutup menu di HP (Hamburger Menu)
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('show-mobile');
+        }
+    </script>
+
+</body>
+</html>
